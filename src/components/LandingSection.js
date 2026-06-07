@@ -16,7 +16,7 @@ import FullScreenSection from "./FullScreenSection";
 
 const greeting = "Hello, I am River!";
 const bio1 = "A Frontend Developer";
-const bio2 = "Specialised in React";
+const bio2 = "Full-Stack Web Development & Digital Marketing Solutions";
 
 const LandingSection = () => {
   const fadeIn = keyframes`
@@ -112,11 +112,11 @@ const LandingSection = () => {
           <MotionText
             fontSize="lg"
             mt={4}
-            color="blue.200"
+            color="gray.500"
             animation={`${fadeIn} 1s ease-out 0.9s forwards`}
             opacity="0"
           >
-            Passionate about creating beautiful, responsive, and user-friendly web applications with modern technologies.
+            Delivering professional web development and performance marketing solutions for North American clients. Specialising in React, Next.js, and high-performance digital tools to drive business growth.
           </MotionText>
 
           <Flex mt={6} gap={6} wrap="wrap">

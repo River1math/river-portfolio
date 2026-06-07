@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import { Box, HStack,Text } from "@chakra-ui/react";
+import { Box, HStack, Text } from "@chakra-ui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import {
@@ -11,10 +11,17 @@ import {
 
 const socials = [
   { url: "https://github.com/River1math", icon: faGithub, label: "Github" },
-  { url: "https://www.linkedin.com/in/river-lee-156403179/", icon: faLinkedin, label: "Linkedin"},
-  { url: "https://medium.com/...", icon: faMedium, label:"Medium" },
-  { url: "https://stackoverflow.com/users/23600808/de-river", icon: faStackOverflow, label:"StackOverflow" },
+  { url: "https://www.linkedin.com/in/river-lee-156403179/", icon: faLinkedin, label: "Linkedin" },
+  { url: "https://medium.com/...", icon: faMedium, label: "Medium" },
+  { url: "https://stackoverflow.com/users/23600808/de-river", icon: faStackOverflow, label: "StackOverflow" },
 ];
+
+// Hire Me 的 mailto 链接(可按需修改邮箱、主题、正文)
+const hireMailto = `mailto:ldj52xx@126.com?subject=${encodeURIComponent(
+  "Hire Inquiry from your portfolio"
+)}&body=${encodeURIComponent(
+  "Hi River,\n\nI found your portfolio and would like to discuss a potential opportunity.\n\n--\n"
+)}`;
 
 const Header = () => {
   // Ref to the root Box so we can change its transform
@@ -22,7 +29,7 @@ const Header = () => {
   // Store previous scroll position
   const prevScrollY = useRef(0);
 
-  // Smooth‐scroll handler factory
+  // Smooth-scroll handler factory
   const handleClick = (anchor) => () => {
     const id = `${anchor}-section`;
     const element = document.getElementById(id);
@@ -38,10 +45,8 @@ const Header = () => {
 
       if (headerRef.current) {
         if (currentScrollY > prevScrollY.current) {
-        
           headerRef.current.style.transform = "translateY(-100%)";
         } else {
-    
           headerRef.current.style.transform = "translateY(0)";
         }
       }
@@ -60,10 +65,10 @@ const Header = () => {
       top={0}
       left={0}
       right={0}
-      transform="translateY(0)"                     
-      transitionProperty="transform"               
-      transitionDuration="0.3s"                    
-      transitionTimingFunction="ease-in-out"     
+      transform="translateY(0)"
+      transitionProperty="transform"
+      transitionDuration="0.3s"
+      transitionTimingFunction="ease-in-out"
       color="white"
       zIndex="1000"
       bg="#8395a7"
@@ -76,24 +81,24 @@ const Header = () => {
           alignItems="center"
         >
           <Text
-          bgGradient="linear(to-r, cyan.400, blue.500, purple.600)" 
-              bgClip="text"
-              fontSize={{ base: "lg", md: "xl" }}
-              fontWeight="extrabold"
+            bgGradient="linear(to-r, cyan.400, blue.500, purple.600)"
+            bgClip="text"
+            fontSize={{ base: "lg", md: "xl" }}
+            fontWeight="extrabold"
             letterSpacing="wide"
           >
-            River de 
+            River de
           </Text>
-    
+
           <nav>
-            <HStack spacing={{ base: 4, md: 6 }} display={{ base: 'none', md: 'flex' }}>
-              {socials.map(({icon, url, label}) => (
-                <Box 
-                  key={url} 
+            <HStack spacing={{ base: 4, md: 6 }} display={{ base: "none", md: "flex" }}>
+              {socials.map(({ icon, url, label }) => (
+                <Box
+                  key={url}
                   transition="all 0.3s"
-                  _hover={{ 
+                  _hover={{
                     transform: "translateY(-3px)",
-                    color: "cyan.400"
+                    color: "cyan.400",
                   }}
                 >
                   <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
@@ -104,7 +109,6 @@ const Header = () => {
             </HStack>
           </nav>
 
-        
           <nav>
             <HStack color="black" fontWeight="semibold" spacing={8}>
               <a href="/#projects-section" onClick={handleClick("projects")}>
@@ -115,6 +119,9 @@ const Header = () => {
                 onClick={handleClick("contactme")}
               >
                 Contact Me
+              </a>
+              <a href={hireMailto} aria-label="Hire Me via email">
+                Hire Me
               </a>
             </HStack>
           </nav>
