@@ -56,14 +56,22 @@ const LandingSection = () => {
           transition={{ duration: 0.8 }}
         >
           <Avatar
-            transform="translateY(23px)"
-            src="/river.png"
-            size="2xl"
+            transform="translateY(32px)"
+            src="/riv-1.png"
+            overflow="hidden"
             boxSize="220px"
             borderWidth="4px"
             borderColor="teal.400"
             boxShadow="0 0 25px rgba(0,188,212,0.5)"
             aria-label="Avatar"
+            sx={{
+              "$ > img": {
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: "translateY(20px) scale(1.35)",
+            },
+          }}
           />
         </MotionBox>
 
