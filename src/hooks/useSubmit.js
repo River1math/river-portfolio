@@ -1,38 +1,26 @@
 import { useState } from "react";
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import axios from "axios";
 
 const useSubmit = () => {
   const [isLoading, setLoading] = useState(false);
   const [response, setResponse] = useState(null);
 
-  // 建议将参数改为只接收 data，或者在调用时传入 url
   const submit = async (url, data) => {
-    const random = Math.random();
     setLoading(true);
     try {
-      await wait(2000);
-      if (random < 0.5) {
-        throw new Error("Something went wrong");
-      }
-      
-      // 创建结果对象
-      const successResponse = {
-        type: 'success',
-        message: `Thanks for your submission ${data.firstName}, we will get back to you shortly!`,
-      };
-
+      const res = await axios.post(url, data);
+      // axios 把后端返回的 JSON 放在 res.data 里
+      const successResponse = res.data; // { type:'success', message, id }
       setResponse(successResponse);
-      return successResponse; // keypoint:必须 return 给调用者 
-
+      return successResponse;
     } catch (error) {
-      const errorResponse = {
-        type: 'error',
-        message: 'Something went wrong, please try again later!',
+      // axios 在非 2xx 时会抛错,后端的响应体在 error.response.data
+      const errorResponse = error.response?.data || {
+        type: "error",
+        message: "Something went wrong, please try again later!",
       };
-
       setResponse(errorResponse);
-      return errorResponse;      // keypoint: return false when get an error
+      return errorResponse;
     } finally {
       setLoading(false);
     }
@@ -42,9 +30,3 @@ const useSubmit = () => {
 };
 
 export default useSubmit;
-
-
-/**
- * This is a custom hook that can be used to submit a form and simulate an API call
- * It uses Math.random() to simulate a random success or failure, with 50% chance of each
- */

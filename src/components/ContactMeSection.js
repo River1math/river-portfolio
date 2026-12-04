@@ -39,9 +39,10 @@ const ContactMeSection = () => {
         .required("Required"),
     }),
 
-    // 在 ContactMeSection.js 的 onSubmit 中
+    // 在 ContactMeSection.js 的 onSubmit 中  
 onSubmit: async (values, { resetForm }) => {
-  const result = await submit("https://example.com/contact", values);
+  const result = await submit(
+    `${process.env.REACT_APP_API_URL}/api/contact`, values);
 
   if (result && result.type === "success") {
     onOpen(
@@ -91,7 +92,7 @@ onSubmit: async (values, { resetForm }) => {
               {/* Type of inquiry */}
               <FormControl>
                 <FormLabel htmlFor="type">Type of inquiry</FormLabel>
-                <Select bg="none" style={{color:"#fdcb6e", borderColor:'white'}}id="type" {...getFieldProps("type")}>
+                <Select bg="none" style={{color:"#000000", borderColor:'white'}}id="type" {...getFieldProps("type")}>
                   <option value="hireMe">Freelance project proposal</option>
                   <option value="openSource">
                     Open source consultancy session
